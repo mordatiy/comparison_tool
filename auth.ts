@@ -68,22 +68,24 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return true
     },
 
-    // ── Записываем роль в JWT токен ───────────────────
+    // ── Записываем роль и фото в JWT токен ───────────────────
     async jwt({ token, user }) {
       if (user?.email) {
         const dbUser = await prisma.user.findUnique({
           where: { email: user.email },
         })
-        token.id   = dbUser?.id
-        token.role = dbUser?.role
+        token.id    = dbUser?.id
+        token.role  = dbUser?.role
+        token.image = user.image ?? dbUser?.image ?? null
       }
       return token
     },
 
-    // ── Передаём роль в сессию ────────────────────────
+    // ── Передаём роль и фото в сессию ────────────────────────
     async session({ session, token }) {
-      session.user.id   = token.id   as string
-      session.user.role = token.role as Role
+      session.user.id    = token.id    as string
+      session.user.role  = token.role  as Role
+      session.user.image = token.image as string | null
       return session
     },
   },

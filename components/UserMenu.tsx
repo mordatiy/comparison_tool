@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react"
 import { signOut } from "next-auth/react"
+import Image from "next/image"
 import type { Role } from "@prisma/client"
 
 type Props = {
@@ -59,7 +60,13 @@ export default function UserMenu({ user }: Props) {
       {/* Аватар — кнопка */}
       <button className="user-avatar" onClick={() => setOpen((v) => !v)}>
         {user.image ? (
-          <img src={user.image} alt={user.name ?? "avatar"} className="user-avatar-img" />
+          <Image
+            src={user.image}
+            alt={user.name ?? "avatar"}
+            width={32}
+            height={32}
+            className="user-avatar-img"
+          />
         ) : (
           <span className="user-avatar-initials">{initials}</span>
         )}
