@@ -1,0 +1,273 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ======================
+// AUTH
+// ======================
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  passwordHash String?  // null = только Google OAuth
+  image        String?
+  role         Role     @default(viewer)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+enum Role {
+  superadmin
+  manager
+  viewer
+}
+
+// ======================
+// Enums
+// ======================
+
+enum EventType {
+  reg
+  ftd
+  dep
+  wdr
+  bet
+  win
+  bon
+  rak
+}
+
+enum MetricSource {
+  client
+  scaleo
+}
+
+enum EventGroup {
+  Regs
+  Trans
+  Act
+}
+
+enum SyncPeriod {
+  hourly
+  daily
+}
+
+enum SyncStatus {
+  success
+  warning
+  error
+}
+
+// ======================
+// Core domain
+// ======================
+
+model Workspace {
+  /// Числовой ID: 1, 2, 3... (удобно для визуальной ориентации)
+  id                 Int        @id @default(autoincrement())
+  name               String
+  isSchedulerEnabled Boolean    @default(true)
+  syncPeriod         SyncPeriod @default(hourly)
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  brands Brand[]
+
+  @@map("Workspace")
+}
+
+model Brand {
+  /// Составной ID вида "workspaceId-brandNumber", например: "1-1", "1-2", "2-1"
+  /// Задаётся вручную при создании бренда
+  id                   String      @id
+  name                 String
+  isSchedulerEnabled   Boolean     @default(true)
+  workspaceId          Int
+  workspace            Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  /// Какие типы клиент-API реально поддерживает (для UI логики)
+  clientSupportedTypes EventType[] @default([])
+
+  metricsHour MetricHour[]
+  metricDays  MetricDay[]
+  metrics     Metric[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([workspaceId])
+  @@map("Brand")
+}
+
+// ======================
+// Aggregated metrics (wide)
+// 1 row = brandId × hour × source
+// ======================
+
+model MetricHour {
+  id      String       @id @default(cuid())
+  brandId String
+  brand   Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+
+  /// Начало часа (UTC), например: 2025-08-29T15:00:00.000Z
+  hour   DateTime
+  source MetricSource
+
+  /// Какие типы событий успешно получены (чтобы отличать "нет данных" от "0")
+  fetchedTypes EventType[] @default([])
+
+  // REG
+  regCount Int @default(0)
+
+  // FTD
+  ftdCount  Int     @default(0)
+  ftdQty    Int     @default(0)
+  ftdAmount Decimal @default(0) @db.Decimal(20, 6)
+
+  // DEP
+  depCount  Int     @default(0)
+  depQty    Int     @default(0)
+  depAmount Decimal @default(0) @db.Decimal(20, 6)
+
+  // WDR
+  wdrCount  Int     @default(0)
+  wdrQty    Int     @default(0)
+  wdrAmount Decimal @default(0) @db.Decimal(20, 6)
+
+  // BET
+  betCount  Int     @default(0)
+  betQty    Int     @default(0)
+  betAmount Decimal @default(0) @db.Decimal(20, 6)
+
+  // WIN
+  winCount  Int     @default(0)
+  winQty    Int     @default(0)
+  winAmount Decimal @default(0) @db.Decimal(20, 6)
+
+  // BON
+  bonCount  Int     @default(0)
+  bonQty    Int     @default(0)
+  bonAmount Decimal @default(0) @db.Decimal(20, 6)
+
+  // RAK
+  rakCount  Int     @default(0)
+  rakQty    Int     @default(0)
+  rakAmount Decimal @default(0) @db.Decimal(20, 6)
+
+  // Sync details
+  lastSyncAt     DateTime?
+  lastSyncStatus SyncStatus?
+  lastSyncInfo   Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([brandId, hour, source], name: "metricHour_brand_hour_source_unique")
+  @@index([brandId, hour, source])
+  @@map("MetricHour")
+}
+
+// 1 row = brandId × day × source
+model MetricDay {
+  id      String       @id @default(cuid())
+  brandId String
+  brand   Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+
+  day    DateTime     @db.Date
+  source MetricSource
+
+  fetchedTypes EventType[] @default([])
+
+  // REG
+  regCount Int @default(0)
+
+  // FTD
+  ftdCount  Int     @default(0)
+  ftdQty    Int     @default(0)
+  ftdAmount Decimal @default(0) @db.Decimal(20, 6)
+
+  // DEP
+  depCount  Int     @default(0)
+  depQty    Int     @default(0)
+  depAmount Decimal @default(0) @db.Decimal(20, 6)
+
+  // WDR
+  wdrCount  Int     @default(0)
+  wdrQty    Int     @default(0)
+  wdrAmount Decimal @default(0) @db.Decimal(20, 6)
+
+  // BET
+  betCount  Int     @default(0)
+  betQty    Int     @default(0)
+  betAmount Decimal @default(0) @db.Decimal(20, 6)
+
+  // WIN
+  winCount  Int     @default(0)
+  winQty    Int     @default(0)
+  winAmount Decimal @default(0) @db.Decimal(20, 6)
+
+  // BON
+  bonCount  Int     @default(0)
+  bonQty    Int     @default(0)
+  bonAmount Decimal @default(0) @db.Decimal(20, 6)
+
+  // RAK
+  rakCount  Int     @default(0)
+  rakQty    Int     @default(0)
+  rakAmount Decimal @default(0) @db.Decimal(20, 6)
+
+  // Sync details
+  lastSyncAt     DateTime?
+  lastSyncStatus SyncStatus?
+  lastSyncInfo   Json?       // { "present": 22, "missing": 2, "errorHours": [] }
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([brandId, day, source], name: "metricDay_brand_day_source_unique")
+  @@index([brandId, day, source])
+  @@map("MetricDay")
+}
+
+// ======================
+// Sync log (для диагностики фетчей)
+// ======================
+
+model SyncLog {
+  id        String       @id @default(cuid())
+  brandId   String
+  hour      DateTime
+  source    MetricSource
+  eventType EventType?
+  status    String       // 'ok' | 'error'
+  message   String?
+  createdAt DateTime     @default(now())
+
+  @@index([brandId, hour, source])
+  @@map("SyncLog")
+}
+
+// ======================
+// Metric (deprecated — оставлен для совместимости)
+// ======================
+
+model Metric {
+  id         String       @id @default(uuid())
+  brandId    String
+  brand      Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  period     DateTime
+  eventGroup EventGroup
+  source     MetricSource
+  count      Int
+  createdAt  DateTime     @default(now())
+
+  @@index([brandId, eventGroup, period])
+  @@index([period])
+  @@index([brandId, period])
+}
