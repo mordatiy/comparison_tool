@@ -1,0 +1,7 @@
+Docker Desktop
+~ docker ps -a
+~ docker start comparison-tool
+~ comparison-tool % npx prisma studio --port 5556
+
+Next
+~ npm run dev

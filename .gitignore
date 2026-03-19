@@ -17,6 +17,7 @@
 /.next/
 /out/
 
+
 # production
 /build
 
@@ -43,3 +44,6 @@ next-env.d.ts
 /app/generated/prisma
 prisma/seed.ts
 .idea
+
+/info
+start.txt
