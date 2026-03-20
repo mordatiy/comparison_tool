@@ -18,7 +18,8 @@ const navLinks = [
   { href: "/dashboard",  label: "Dashboard"  },
   { href: "/analytics",  label: "Analytics"  },
   { href: "/sync",       label: "Sync"       },
-  { href: "/workspaces", label: "Workspaces" },
+  { href: "/platforms",  label: "Platforms"  },
+  { href: "/api-settings", label: "API",      roles: ["superadmin", "manager"] as Role[] },
   { href: "/settings",   label: "Settings",  roles: ["superadmin", "manager"] as Role[] },
 ]
 

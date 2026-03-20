@@ -1,0 +1,52 @@
+/* ── Root ────────────────────────────────────────────────────────── */
+
+.root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Filters ─────────────────────────────────────────────────────── */
+
+.filters {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ── Chart section ───────────────────────────────────────────────── */
+
+.chartSection {
+  padding: 24px;
+}
+
+.empty {
+  padding: 60px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.chartWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chartTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.chart {
+  width: 100%;
+  height: 320px;
+}
+
+/* ── REG-FTD section ─────────────────────────────────────────────── */
+
+.chartSection2 {
+  padding: 0 24px 24px;
+}

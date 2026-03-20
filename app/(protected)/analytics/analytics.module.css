@@ -1,0 +1,388 @@
+/* ── Filters ──────────────────────────────────────────────────── */
+
+.filtersGrid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+}
+
+.filtersLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.filtersCol2 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-left: 1px solid var(--color-border);
+  padding-left: 24px;
+}
+
+.brandsList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brandItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.brandItemName {
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.filtersRight {
+  border-left: 1px solid var(--color-border);
+  padding-left: 24px;
+  margin-left: auto;
+}
+
+/* ── Events Group — 3 колонки ─────────────────────────────────── */
+
+.eventsGroup {
+  display: flex;
+  flex-direction: row;
+  gap: 48px;
+}
+
+.eventCol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 110px;
+}
+
+.eventColHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.eventFields {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 2px;
+}
+
+.eventSubLabel {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+
+.eventCbRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.eventCbRow[data-disabled="true"] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.eventInlineRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eventInlineRow[data-disabled="true"] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ── Table section ────────────────────────────────────────────── */
+
+.tableSection {
+  padding: 0;
+  /* вынуждает таблицу не выходить за пределы .page */
+  min-width: 0;
+}
+
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  border-top: 1px solid var(--color-border);
+  /* горизонтальный скролл работает, вертикальный — страница */
+}
+
+.table {
+  table-layout: auto;
+  min-width: 1000px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* ── Header cells ─────────────────────────────────────────────── */
+
+.thDate {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  background: var(--color-bg);
+  background: var(--color-bg);
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.thSrc {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--color-bg);
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.thGroup {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--color-bg);
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.thType {
+  position: sticky;
+  top: 33px;
+  z-index: 30;
+  background: var(--color-bg);
+  padding: 4px 12px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  border: 1px solid var(--color-border);
+  text-align: center;
+}
+
+/* ── Body rows ────────────────────────────────────────────────── */
+
+.row { vertical-align: top; }
+
+.rowBase    { background: white; }
+.rowAlt     { background: var(--color-bg); }
+.rowWeekend { background: #eff6ff; }
+.rowHour    { background: white; }
+.rowHour:nth-child(even) { background: var(--color-bg); }
+
+/* sticky cells must override background explicitly */
+.tdDate.rowBase,
+.tdSrc.rowBase    { background: white; }
+.tdDate.rowAlt,
+.tdSrc.rowAlt     { background: var(--color-bg); }
+.tdDate.rowWeekend,
+.tdSrc.rowWeekend { background: #eff6ff; }
+
+/* ── Sticky body cells ────────────────────────────────────────── */
+
+.tdDate {
+  position: sticky;
+  left: 0;
+  z-index: 20;
+  border: 1px solid var(--color-border);
+  padding: 0;
+  white-space: nowrap;
+}
+
+.tdDateHour {
+  background: var(--color-bg) !important;
+}
+
+.tdSrc {
+  position: sticky;
+  z-index: 10;
+  border: 1px solid var(--color-border);
+  padding: 0;
+  /* фон задаётся явно через rowBase/rowAlt/rowWeekend в JSX */
+}
+
+.tdMetric {
+  border: 1px solid var(--color-border);
+  padding: 0;
+  min-width: 100px;
+}
+
+/* ── Date cell content ────────────────────────────────────────── */
+
+.dateCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+}
+
+.expandBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: white;
+  font-size: 10px;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  transition: background 0.15s;
+}
+
+.expandBtn:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.dateStr {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.dateDay {
+  font-size: 10px;
+  color: var(--color-text-muted);
+}
+
+.hourLabel {
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+/* ── Source column ────────────────────────────────────────────── */
+
+.srcRows {
+  display: grid;
+  grid-template-rows: 28px 36px 36px;
+}
+
+.srcCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.srcCell:last-child {
+  border-bottom: none;
+}
+
+/* ── Metric cell ──────────────────────────────────────────────── */
+
+.metricCell {
+  display: grid;
+  grid-template-rows: 28px 36px 36px;
+}
+
+.metricLabel {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 8px;
+  font-size: 10px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.metricRow {
+  display: flex;
+  align-items: center;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.metricRow:last-child {
+  border-bottom: none;
+}
+
+.metricBox {
+  width: 100%;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: right;
+  padding: 3px 6px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--color-text);
+}
+
+.metricBoxSmall {
+  font-size: 11px;
+}
+
+/* ── Approximation colors ─────────────────────────────────────── */
+
+.boxRed    { background: #fef2f2; border-color: #fecaca; }
+.boxOrange { background: #fff7ed; border-color: #fed7aa; }
+.boxYellow { background: #f7fee7; border-color: #d9f99d; }
+.boxGreen  { background: #f0fdf4; border-color: #bbf7d0; }
+.boxIndigo { background: #eef2ff; border-color: #a5b4fc; }
+
+/* ── States ───────────────────────────────────────────────────── */
+
+.empty {
+  padding: 40px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.errorMsg {
+  padding: 40px;
+  text-align: center;
+  color: var(--color-danger);
+  font-size: 14px;
+}

@@ -54,8 +54,14 @@ enum EventGroup {
 }
 
 enum SyncPeriod {
+  off
   hourly
   daily
+}
+
+enum WorkspaceStatus {
+  active
+  inactive
 }
 
 enum SyncStatus {
@@ -68,14 +74,37 @@ enum SyncStatus {
 // Core domain
 // ======================
 
+model IntegrationType {
+  id     Int     @id @default(autoincrement())
+  type   String  @unique
+  fields Json?   // дополнительные поля для формирования запроса к API
+
+  workspaces Workspace[]
+
+  @@map("IntegrationType")
+}
+
 model Workspace {
   /// Числовой ID: 1, 2, 3... (удобно для визуальной ориентации)
-  id                 Int        @id @default(autoincrement())
+  id                 Int             @id @default(autoincrement())
   name               String
-  isSchedulerEnabled Boolean    @default(true)
-  syncPeriod         SyncPeriod @default(hourly)
-  createdAt          DateTime   @default(now())
-  updatedAt          DateTime   @updatedAt
+  status             WorkspaceStatus @default(active)
+  isSchedulerEnabled Boolean         @default(true)
+
+  integrationTypeId  Int?
+  integrationType    IntegrationType? @relation(fields: [integrationTypeId], references: [id])
+
+  /// Scaleo subdomain: themoneyfactory | spinfinite | samuraipartners | mbaffiliates | bluechip
+  scaleoWorkspace    String?
+  scaleoAuthToken    String?
+
+  /// Sync schedules per event group
+  regSync  SyncPeriod @default(off)
+  trSync   SyncPeriod @default(off)
+  actSync  SyncPeriod @default(off)
+
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
 
   brands Brand[]
 
@@ -93,6 +122,16 @@ model Brand {
 
   /// Какие типы клиент-API реально поддерживает (для UI логики)
   clientSupportedTypes EventType[] @default([])
+
+  /// Scaleo
+  scaleoId      String?  // ID бренда в Scaleo
+
+  /// Client API
+  clientApiKey  String?  // основной API ключ
+  clientAuth    String?  // альтернативный Auth header (напр. Spinfinite)
+  clientActUrl  String?  // URL для BET/WIN событий
+  clientRegUrl  String?  // URL для REG событий
+  clientTrUrl   String?  // URL для FTD/DEP/WDR событий
 
   metricsHour MetricHour[]
   metricDays  MetricDay[]
